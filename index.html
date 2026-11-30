@@ -430,6 +430,7 @@
 
       // Doxie, the Smart Docs Ai visual agent (a Mee agent, like Albert and the Noodle Chef), comes from Jarvis: Jarvis Mee Agents is the
       // control copy, published here as mee/doxie.js (window.MeeDoxie; see mee/SOURCE.json). Change her in Jarvis, never in this site.
+      var Doxie = window.MeeDoxie; // undefined if mee/doxie.js did not load: the scene still plays, without her
       function sk(col, a, w) { ctx.strokeStyle = rgba(col, a); ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); }
       function fl(col, a) { ctx.fillStyle = rgba(col, a); ctx.fill(); }
 
@@ -476,13 +477,13 @@
             ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.quadraticCurveTo(mx, my, lx, ly); ctx.setLineDash([5, 7]); ctx.lineDashOffset = -t * 30; sk(green, fa * .7, 2); ctx.setLineDash([]);
             if (link >= 1) for (var n = 0; n < 2; n++) { var f = ((t * .7 + n * .5) % 1), bx = (1 - f) * (1 - f) * from.x + 2 * (1 - f) * f * mx + f * f * lx, by = (1 - f) * (1 - f) * from.y + 2 * (1 - f) * f * my + f * f * ly;
               ctx.beginPath(); ctx.arc(bx, by, 3, 0, 6.283); fl(n ? blue : green, fa); } }
-          ctx.save(); ctx.translate(FX, FY + bob); ctx.scale(.95 * pop, .95 * pop); MeeDoxie.draw(ctx, ft, fa, {}); ctx.restore(); }
+          ctx.save(); ctx.translate(FX, FY + bob); ctx.scale(.95 * pop, .95 * pop); if (Doxie) Doxie.draw(ctx, ft, fa, {}); ctx.restore(); }
         ctx.globalAlpha = 1;
       }
       // Meet Doxie: a portrait on the About page, drawn with the same function on its own small canvas. Waves, thinks, answers, loops every 7 s.
       var pv = document.getElementById('doxie-portrait'), pctx = pv && pv.getContext ? pv.getContext('2d') : null;
-      function portrait(t) { if (!pctx) return; var keep = ctx; ctx = pctx; ctx.clearRect(0, 0, 360, 360);
-        ctx.save(); ctx.translate(152, 318 + Math.sin(t * 2.2) * 3); MeeDoxie.draw(ctx, t, 1, { out: 6.4 }); ctx.restore(); ctx = keep; }
+      function portrait(t) { if (!pctx || !Doxie) return; var keep = ctx; ctx = pctx; ctx.clearRect(0, 0, 360, 360);
+        ctx.save(); ctx.translate(152, 318 + Math.sin(t * 2.2) * 3); Doxie.draw(ctx, t, 1, { out: 6.4 }); ctx.restore(); ctx = keep; }
       if (reduce) { draw(12.5, true); portrait(3); return; }
       // Pause control (WCAG 2.2.2): stops both animations; play resumes where they stopped.
       var start = null, first = true, paused = false, el = 0, resume = 0, pbtn = document.getElementById('anim-toggle');
