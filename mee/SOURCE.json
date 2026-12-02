@@ -1,12 +1,12 @@
 {
   "Doxie": {
     "agent": "Doxie",
-    "bytes": 42745,
+    "bytes": 42804,
     "control": "Jarvis Mee Agents",
     "global": "MeeDoxie",
-    "mee_rev": 9,
+    "mee_rev": 11,
     "path": "mee/doxie.js",
-    "sha256": "9f415179ed07ab0a678e1f9649ec915a42e4bc72be597f7e8e35c9b95627b16f",
+    "sha256": "4772c51bed3beb0aeba4443d373046cddee514884a10ef551f63688bd5718543",
     "source": "docs/Mee Agents/Doxie/doxie.js"
   }
 }
