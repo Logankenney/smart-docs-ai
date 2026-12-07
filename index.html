@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Smart Docs Ai is AI document control for companies of every size. Every document controlled, every change on record, every lesson kept.">
 <link rel="canonical" href="https://logankenney.github.io/smart-docs-ai/">
 <meta property="og:type" content="website">
@@ -15,173 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Smart Docs Ai. Every document. On record.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Smart Docs Ai · AI document control for every company">
-<meta name="twitter:description" content="Smart Docs Ai is AI document control for companies of every size. Every document controlled, every change on record, every lesson kept.">
-<meta name="twitter:image" content="https://logankenney.github.io/smart-docs-ai/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Smart Docs Ai", "url": "https://logankenney.github.io/smart-docs-ai/", "logo": "https://logankenney.github.io/smart-docs-ai/apple-touch-icon.png", "description": "AI document control for companies of every size. Every document controlled, every change on record, every lesson kept.", "parentOrganization": {"@type": "Organization", "name": "Mentis Veritas", "url": "https://mentisveritas.com/"}}</script>
 <title>Smart Docs Ai · AI document control for every company</title>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f7f5ef">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-  /* Smart Docs Ai (2026-11-25). Paper ground, ink text, approval green and record blue; the family rule of no cards, frames or filled panels. */
-  :root {
-    --bg: #f7f5ef; --bg-2: #efece3; --fg: #17202a; --fg-2: #4f5a66; --rule: rgba(23,32,42,.14);
-    --accent: #1f8a5b; --accent-2: #2b5ea8; --accent-soft: #dcefe4; --amber: #c9811a; --ink: #17202a;
-    --r: 14px; color-scheme: light;
-    --display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-    --body: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
-    --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-padding-top: 4rem; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  .wrap { max-width: 78ch; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-
-  /* Header: the family header. Thin translucent bar, small mark at left, evenly spaced small text links. Static on every screen size. */
-  .site-header { position: sticky; top: 0; z-index: 10; background: rgba(247,245,239,.84); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); padding-top: env(safe-area-inset-top, 0px); }
-  .site-header .wrap { max-width: 1024px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 0; }
-  .brand { display: flex; align-items: center; text-decoration: none; opacity: .9; }
-  .brand:hover { opacity: 1; }
-  .mark { width: 22px; height: 22px; flex: none; }
-  .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  nav.primary { display: flex; flex: 1; justify-content: space-evenly; align-items: center; margin: 0 1.5rem; }
-  nav.primary a { font-size: 12px; font-weight: 400; letter-spacing: -.01em; text-decoration: none; color: var(--fg); opacity: .8; padding: 0 .25rem; line-height: 48px; transition: opacity .2s ease; }
-  nav.primary a:hover, nav.primary a[aria-current="true"] { opacity: 1; }
-  .hdr-spacer { display: inline-block; width: 28px; height: 28px; }
-  @media (max-width: 760px) {
-    .site-header .wrap { height: auto; flex-wrap: wrap; padding-top: 2px; }
-    .brand, .hdr-spacer { height: 40px; }
-    .hdr-spacer { order: 2; }
-    nav.primary { order: 3; flex: 1 0 100%; margin: 0; justify-content: space-between; gap: .25rem; height: 32px; }
-    nav.primary a { font-size: 11px; line-height: 32px; padding: 0; letter-spacing: 0; white-space: nowrap; }
-    html { scroll-padding-top: 6rem; }
-  }
-
-  main { display: flex; flex-direction: column; padding-block: 3.5rem 4.5rem; }
-  section > .wrap { display: flex; flex-direction: column; gap: 1.5rem; }
-  h1, .h1 { font-family: var(--display); font-weight: 600; font-variation-settings: "opsz" 144; font-size: clamp(3rem, 9vw, 5.2rem); line-height: 1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
-  h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.75rem, 4vw, 2.4rem); line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
-  h3 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; line-height: 1.3; margin: 0; }
-  p { margin: 0; }
-  .lede { font-size: 1.2rem; color: var(--fg-2); max-width: 60ch; }
-  .lede strong { color: var(--fg); font-weight: 500; display: block; margin-bottom: .5rem; font-size: 1.25rem; line-height: 1.35; }
-  .muted { color: var(--fg-2); font-size: 1.1rem; }
-
-  /* Logo stage: the whole first screen is the animated mark, then the headline, tagline and one link. */
-  .logo-stage { min-height: calc(100svh - 82px - env(safe-area-inset-top, 0px)); place-items: center; position: relative; margin-top: -3.5rem; }
-  .home-intro { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.75rem; padding: 1rem 0 2.5rem; }
-  .home-logo { position: relative; display: grid; place-items: center; }
-  .home-text { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-  .home-text h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); }
-  .home-text .tagline { font-size: 1.25rem; font-weight: 500; color: var(--fg); line-height: 1.35; margin: 0; }
-  .home-text .actions { margin-top: .25rem; }
-  /* Home animation: wireframe folders, long drawer, cabinet to AI server. Canvas-drawn; a finished frame under reduced motion. */
-  .logo { width: min(62vw, 300px); height: auto; aspect-ratio: 1; display: block; position: relative; z-index: 1; border-radius: 50%; background: var(--ink); will-change: transform; }
-  .home-logo::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(96vw, 560px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; will-change: transform, opacity;
-    background: radial-gradient(circle, rgba(31,138,91,.26) 0%, rgba(31,138,91,.12) 30%, rgba(43,94,168,.06) 48%, transparent 68%); animation: glowin 1.2s ease 3.3s both; }
-  @keyframes glowin { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-  @media (prefers-reduced-motion: no-preference) {
-    .logo { animation: float 8s ease-in-out 1s infinite; }
-    .home-logo::before { animation: glowin 1.2s ease 3.3s both, pulse 8s ease-in-out 4.5s infinite; }
-    .home-text { animation: fadein .7s ease .8s both; }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 50% { opacity: .8; transform: translate(-50%, -50%) scale(1.06); } }
-  }
-  @media (prefers-reduced-motion: reduce) { .home-logo::before, .home-text { animation: none; } }
-  .anim-toggle { font: 500 .8rem var(--body); color: var(--fg-2); background: none; border: 0; padding: .3rem .6rem; margin-top: -1rem; cursor: pointer; opacity: .7; transition: opacity .18s ease, color .18s ease; }
-  .anim-toggle:hover, .anim-toggle:focus-visible { opacity: 1; color: var(--accent); }
-  /* Meet Doxie: her portrait on the About page, the same dark round stage as the home mark */
-  .mee { width: min(52vw, 220px); height: auto; aspect-ratio: 1; display: block; margin: .5rem auto 0; border-radius: 50%; background: var(--ink); }
-  /* Her vision: one line under Meet Doxie, the same on every Mee agent's page (Logan 2026-11-29 08:33 UTC, card 2026-12-04 00:30 UTC) */
-  .mee-vision { color: var(--fg); font-family: var(--display); font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.35; max-width: 34rem; font-style: italic; }
-  .mee-vision span { display: block; font: 600 .8rem var(--body); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
-
-  /* Pages: one view at a time, chosen by the URL hash */
-  .page { display: none; }
-  .page.active { display: block; animation: pagein .35s ease; }
-  .page.logo-stage.active { display: grid; }
-  @keyframes pagein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .page.active { animation: none; } }
-  main { min-height: calc(100svh - 48px - 12rem); }
-  .page:not(.logo-stage) > .wrap { align-items: center; text-align: center; }
-  .page:not(.logo-stage) .lede, .page:not(.logo-stage) .intro, .page:not(.logo-stage) .note { margin-left: auto; margin-right: auto; }
-  .page:not(.logo-stage) .actions { justify-content: center; }
-  .panel, .steps, .grid, .faq-list, .status { width: 100%; text-align: left; }
-  .grid { text-align: center; }
-  .status { align-items: center; text-align: center; }
-  .contact { justify-content: center; }
-  .steps li div { text-align: left; }
-  .hero { padding-block: clamp(1.5rem, 6vw, 4rem) 0; }
-  .hero .wrap { gap: 1.75rem; }
-  .hero h1, .hero .h1 { font-size: clamp(3.4rem, 11vw, 6.5rem); }
-  .hero .h1 { margin: 0; }
-  .hero .lede { font-size: 1.2rem; max-width: 52ch; }
-  .hero .lede strong { font-size: 1.35rem; }
-  .hero h2 { margin-top: 2.5rem; }
-  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
-  /* Floating buttons and tabs: bare text; a soft green haze when hovered, focused or active. */
-  .btn, .tabs button { position: relative; isolation: isolate; font: 500 1rem var(--body); text-decoration: none; padding: .7rem 1.25rem; border-radius: 999px; border: 0; background: transparent; color: var(--fg); cursor: pointer; transition: transform .18s ease, text-shadow .18s ease, color .18s ease, opacity .18s ease; opacity: .85; }
-  .btn::before { content: ""; position: absolute; inset: -40% -22%; z-index: -1; border-radius: 999px; background: radial-gradient(ellipse at center, rgba(31,138,91,.4) 0%, rgba(31,138,91,.16) 45%, transparent 72%); filter: blur(10px); opacity: 0; transform: scale(.85); transition: opacity .22s ease, transform .22s ease; pointer-events: none; }
-  .btn:hover::before, .btn:focus-visible::before { opacity: 1; transform: scale(1); }
-  .btn:hover, .btn:focus-visible { transform: translateY(-1px); color: var(--fg); opacity: 1; text-shadow: 0 0 10px rgba(31,138,91,.45), 0 0 24px rgba(31,138,91,.25); }
-  .btn.primary { color: var(--accent); opacity: 1; font-weight: 700; }
-  .btn.primary:hover, .btn.primary:focus-visible { color: var(--accent); }
-  .btn:active, .tabs button:active { transform: translateY(0); }
-  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
-  .btn:focus-visible, .tabs button:focus-visible { outline: none; }
-  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; align-self: center; max-width: 100%; }
-  .tabs button { font-size: 1rem; color: var(--fg); opacity: .6; padding: .6rem 1.1rem; white-space: nowrap; transition: opacity .2s ease; }
-  .tabs button:hover, .tabs button:focus-visible, .tabs button[aria-selected="true"] { opacity: 1; }
-  .panel { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
-  .panel[hidden] { display: none; }
-  .panel .col { padding: .5rem .25rem; max-width: 40rem; margin: 0 auto; text-align: center; }
-  .panel .col h4 { font-family: var(--body); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 .75rem; }
-  .panel .col p { color: var(--fg-2); font-size: 1.05rem; line-height: 1.7; }
-  /* Steps */
-  .steps { list-style: none; margin: 0 auto; padding: 0; counter-reset: step; display: grid; gap: .25rem; max-width: 40rem; }
-  .steps li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 1.1rem; align-items: start; padding: 1rem 0; counter-increment: step; }
-  .steps li::before { content: counter(step); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 600 .95rem var(--body); }
-  .steps li p { color: var(--fg-2); margin-top: .3rem; font-size: 1.05rem; }
-  /* Principles grid */
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem 2rem; }
-  .card { padding: .75rem .25rem; display: flex; flex-direction: column; gap: .4rem; }
-  .card h3 { color: var(--accent); font-family: var(--body); font-weight: 600; font-size: 1.05rem; }
-  .card p { color: var(--fg-2); font-size: 1.05rem; }
-  /* The record: a sample revision log on the What it does page, open table, hairline rows */
-  .log { width: 100%; overflow-x: auto; }
-  .log table { width: 100%; border-collapse: collapse; font-size: .95rem; text-align: left; }
-  .log th, .log td { padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .log th { font-family: var(--body); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
-  .log code { font-family: var(--mono); font-size: .9rem; }
-  .log .ok { color: var(--accent); font-weight: 600; }
-  .log .wait { color: var(--amber); font-weight: 600; }
-  .log a { color: var(--accent-2); }
-  /* FAQ */
-  .faq-list { display: grid; gap: 0; max-width: 44rem; margin: 0 auto; }
-  details { border-bottom: 1px solid var(--rule); padding: 0; }
-  details:first-of-type { border-top: 1px solid var(--rule); }
-  summary { cursor: pointer; padding: 1.1rem 0; font-weight: 500; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--accent); font-weight: 500; font-size: 1.2rem; line-height: 1; }
-  details[open] summary::after { content: "−"; }
-  details p { color: var(--fg-2); padding-bottom: 1.2rem; font-size: 1.05rem; }
-  /* Contact */
-  .status { padding: clamp(1rem, 4vw, 2rem) 0; display: flex; flex-direction: column; gap: 1.1rem; }
-  .contact { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
-  .contact .email { font-family: var(--mono); font-size: 1.05rem; color: var(--fg); opacity: 1; }
-  footer { padding-block: 1.75rem 3rem; font-size: .9rem; color: var(--fg-2); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  footer nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--fg); }
-</style>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -198,7 +42,7 @@
         <circle cx="104" cy="126" r="17" fill="none" stroke="#1f8a5b" stroke-width="9"/>
         <circle cx="104" cy="126" r="5" fill="#1f8a5b"/>
       </svg>
-      <span class="brand-name">Smart Docs Ai</span>
+      <span class="sr-only">Smart Docs Ai</span>
     </a>
     <nav class="primary" id="primary-nav" aria-label="Sections">
       <a href="#services">What it does</a>
@@ -214,7 +58,6 @@
 <main>
 
   <section id="home" class="page logo-stage" aria-label="Smart Docs Ai">
-    <!-- Home animation (2026-11-26, rev 2): wireframe, opens already drawn. Manila folders scattered all round a filing cabinet fly into its comically long top drawer and land in order; the drawer shuts; the cabinet becomes an AI server; Doxie, the Smart Docs Ai agent, pops out beside it, wired to the server. Story plays at 2x, loops every 12.5 s. Drawn on canvas by the script below. -->
     <div class="home-intro">
     <div class="home-logo">
     <canvas class="logo" id="docs-logo" width="600" height="600" role="img" aria-label="Smart Docs Ai: scattered folders fly into a filing cabinet that becomes an AI server, and Doxie, the Smart Docs Ai visual agent, pops out beside it"></canvas>
@@ -261,7 +104,7 @@
       </div>
 
       <div class="panel" role="tabpanel" id="panel-steel" aria-labelledby="tab-steel" hidden>
-        <div class="col"><h4>What it does</h4><p>Before a revision goes for approval, a Steel review argues against it. Every claim and clause is challenged, every reference is checked, and each point is marked: stands, weakened or falls. The review is filed with the revision, and it learns from what your approvers accept and reject, inside your workspace only. A named person still approves.</p></div>
+        <div class="col"><h4>What it does</h4><p>Before a revision goes for approval, a Steel review argues against it. Every claim and clause is challenged, every reference is checked, and each point is marked: stands, weakened or falls. The review is filed with the revision, and it learns from what your approvers accept and reject, inside your workspace only. It is a review, not a certification, and a named person still approves.</p></div>
       </div>
     </div>
   </section>
@@ -272,7 +115,7 @@
       <ol class="steps">
         <li><div><h3>Add a document</h3><p>Write it here or bring the file you have. It gets a number, an owner and Rev 0.</p></div></li>
         <li><div><h3>Make a change</h3><p>Edit together in the browser. The AI drafts the summary of what changed.</p></div></li>
-        <li><div><h3>Get it approved</h3><p>A named person approves the revision. That approval is a real electronic signature.</p></div></li>
+        <li><div><h3>Get it approved</h3><p>A named person approves the revision, and the approval is kept on record: who, when and which revision.</p></div></li>
         <li><div><h3>See the record</h3><p>A line in the log and a PDF of every edit, with the author on every page.</p></div></li>
         <li><div><h3>Keep the lesson</h3><p>What you learned stays attached to the document, ready for the next revision.</p></div></li>
       </ol>
@@ -293,7 +136,7 @@
         <div class="card"><h3>Controlled</h3><p>Every document has a revision and an owner.</p></div>
         <div class="card"><h3>On record</h3><p>Every change has a log line and a PDF.</p></div>
         <div class="card"><h3>Explainable</h3><p>Every AI suggestion is labelled and reasoned.</p></div>
-        <div class="card"><h3>Private</h3><p>Your documents never train anything.</p></div>
+        <div class="card"><h3>Private</h3><p>Nothing you store trains a model for anyone else.</p></div>
         <div class="card"><h3>Yours</h3><p>Your files, your storage, your approval.</p></div>
       </div>
       <h2 id="doxie-h">Meet Doxie.</h2>
@@ -310,7 +153,7 @@
         <details><summary>What is Smart Docs Ai?</summary><p>Document control with AI inside. Controlled documents, numbered revisions, approvals, an audit trail, a revision log and a PDF of every edit, with lessons learned kept beside the documents they changed.</p></details>
         <details><summary>Is it a document management system?</summary><p>No. Storage tools keep files. Smart Docs Ai keeps the record: which revision is in force, who approved it, what changed and why. You can keep using your storage underneath it.</p></details>
         <details><summary>Who is Doxie?</summary><p>Our visual agent, the animated face of Smart Docs Ai. She shows what the product does: every folder filed, every revision kept on record. She is a drawing, not a person, and she approves nothing. A named person approves every revision.</p></details>
-        <details><summary>What is a Steel review?</summary><p>An adversarial check before approval. It takes the other side of the revision on purpose, checks every reference it cites, and writes a verdict for each point that is kept with the revision record. It learns from your approvers' decisions inside your workspace, and nothing you store trains a model for anyone else.</p></details>
+        <details><summary>What is a Steel review?</summary><p>An adversarial check before approval. It takes the other side of the revision on purpose, checks every reference it cites, and writes a verdict for each point that is kept with the revision record. It learns from your approvers' decisions inside your workspace, and nothing you store trains a model for anyone else. It is a review, not a certification: a named person approves every revision.</p></details>
         <details><summary>Does the AI change my documents?</summary><p>It drafts, summarises and suggests, and every suggestion is labelled. A named person approves every revision. The AI never writes to a released revision.</p></details>
         <details><summary>Where are my files kept?</summary><p>Where you choose. Hosted by us, or on your own storage with the installable version. Either way they are yours, you can export everything at any time, and nothing you store trains a model for anyone else.</p></details>
         <details><summary>Does it meet ISO 9001?</summary><p>It is built around clause 7.5, documented information: creation, approval, revision, distribution and retention, with the records an auditor asks for. We will say plainly which standards it meets and which it does not yet.</p></details>
@@ -325,8 +168,9 @@
         <h2 id="contact-h">Need document control? Get early access.</h2>
         <p class="muted">Tell us what you need to keep on record, in a sentence. We reply within two business days, and you are first in line.</p>
         <div class="contact">
-          <a class="btn email" href="mailto:hello@smartdocs.io?subject=Smart%20Docs%20Ai%20enquiry">hello@smartdocs.io</a>
+          <a class="btn email" href="mailto:hello@mentisveritas.com?subject=Smart%20Docs%20Ai%20enquiry">hello@mentisveritas.com</a>
         </div>
+        <p class="privacy">We use your email only to reply and to tell you when early access opens. We don't share it, and this site sets no cookies.</p>
       </div>
     </div>
   </section>
@@ -335,172 +179,17 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Smart Docs Ai LLC</span>
+    <span>© 2026 Smart Docs Ai, a Mentis Veritas venture</span>
     <nav aria-label="Footer">
       <a href="#services">What it does</a>
       <a href="#about">About</a>
       <a href="#contact">Early access</a>
-      <a href="mailto:hello@smartdocs.io?subject=Smart%20Docs%20Ai%20enquiry">hello@smartdocs.io</a>
+      <a href="mailto:hello@mentisveritas.com?subject=Smart%20Docs%20Ai%20enquiry">hello@mentisveritas.com</a>
     </nav>
   </div>
 </footer>
 
 <script src="mee/doxie.js"></script>
-<script>
-  (function () {
-    // Tabs
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-    function select(tab) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-      tab.focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t); });
-      t.addEventListener('keydown', function (e) {
-        var n = i;
-        if (e.key === 'ArrowRight') n = i + 1; else if (e.key === 'ArrowLeft') n = i - 1; else return;
-        var next = tabs[(n + tabs.length) % tabs.length];
-        e.preventDefault(); select(next);
-      });
-    });
-
-    // Pages: show the one named in the hash; the logo is the home page
-    var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
-    var links = Array.prototype.slice.call(document.querySelectorAll('nav.primary a'));
-    function show() {
-      var id = (location.hash || '#home').slice(1);
-      if (!document.getElementById(id)) id = 'home';
-      pages.forEach(function (p) { p.classList.toggle('active', p.id === id); });
-      links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'); });
-      document.title = id === 'home' ? 'Smart Docs Ai' : 'Smart Docs Ai · ' + ({services: 'What it does', process: 'How it works', about: 'About', faq: 'FAQ', contact: 'Early access'}[id] || '');
-      requestAnimationFrame(function () { window.scrollTo(0, 0); });
-    }
-    window.addEventListener('hashchange', show);
-    show();
-
-    // Home animation (2026-11-26, rev 2): wireframe. The scene opens already drawn: manila folders lie scattered all round a
-    // filing cabinet. Its top drawer slides out comically far, the folders fly in and stand in order, the drawer shuts, and
-    // the camera pushes in as the cabinet becomes an AI server. Then Doxie pops out beside it: the Smart Docs Ai visual agent, wired
-    // to the server, who knows every document inside. Loops every 12.5 s; a pause control under the canvas; a finished frame under reduced motion.
-    (function () {
-      var cv = document.getElementById('docs-logo'); if (!cv || !cv.getContext) return;
-      var ctx = cv.getContext('2d'), W = 600, H = 600;
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var paper = '247,245,239', manila = '233,201,127', green = '31,138,91', blue = '95,143,214', pink = '255,150,190', ink = '23,32,42';
-      // Perspective: x right, y up, z into the scene; the camera sits above the floor looking slightly down.
-      var F = 420, CAMY = 170, HORIZ = 215;
-      function P(p) { var s = F / (F + p[2]); return { x: 300 + p[0] * s, y: HORIZ + (CAMY - p[1]) * s }; }
-      function rgba(c, a) { return 'rgba(' + c + ',' + a + ')'; }
-      function line(a, b, col, alpha, w) { var p = P(a), q = P(b); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.strokeStyle = rgba(col, alpha); ctx.lineWidth = w || 3; ctx.lineCap = 'round'; ctx.stroke(); }
-      function poly(pts, col, alpha, w) { for (var i = 0; i < pts.length; i++) line(pts[i], pts[(i + 1) % pts.length], col, alpha, w); }
-      function dot(p, col, alpha, r) { var q = P(p); ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, 6.283); ctx.fillStyle = rgba(col, alpha); ctx.fill(); }
-      function ease(t0, dur, t) { var v = Math.max(0, Math.min(1, (t - t0) / dur)); return v * v * (3 - 2 * v); }
-      function back(t0, dur, t) { var v = Math.max(0, Math.min(1, (t - t0) / dur)), c = 2.2; return v <= 0 ? 0 : 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); } // overshoot, for the pop
-      function lerp(a, b, u) { return a + (b - a) * u; }
-      // The cabinet stands in the middle, turned so its front faces down-left; d points out of the front, e runs along the front.
-      var C = [40, 0, 170], d = [-.75, 0, -.66], e = [.66, 0, -.75];
-      var CW = 50, CD = 90, CH = 150, DH = 50, LONG = 300;
-      function cab(u, y, v) { return [C[0] + e[0] * u + d[0] * v, y, C[2] + e[2] * u + d[2] * v]; } // u along the front, y up, v out of the front
-      // Folder: a rectangle with a tab, lying flat in local space; placed by position, yaw (turn on the floor) and pitch (lift / stand up).
-      var FW = 34, FD = 24, STAND_YAW = Math.atan2(.75, .66);
-      function folderPts(tr) { var pts = [[-FW, 0, -FD], [-FW, 0, -FD - 8], [-FW + 21, 0, -FD - 8], [-FW + 21, 0, -FD], [FW, 0, -FD], [FW, 0, FD], [-FW, 0, FD]];
-        var cy = Math.cos(tr.yaw), sy = Math.sin(tr.yaw), cp = Math.cos(tr.pitch), sp = Math.sin(tr.pitch), out = [];
-        for (var i = 0; i < pts.length; i++) { var x = pts[i][0], y = pts[i][1], z = pts[i][2];
-          var y1 = y * cp - z * sp, z1 = y * sp + z * cp, x2 = x * cy + z1 * sy, z2 = -x * sy + z1 * cy;
-          out.push([x2 + tr.x, y1 + tr.y, z2 + tr.z]); } return out; }
-      // Ten folders dropped all round the cabinet: angle (deg, 270 = in front), distance, yaw, tilt, height. Fixed, so the mess is the same every visit.
-      var mid = cab(0, 0, -CD / 2), ring = [[268, 165, .9, .12, 0], [228, 205, -.4, 0, 4], [305, 200, 2.3, 0, 0], [192, 215, 1.2, .22, 0], [340, 210, -.8, 0, 6], [155, 220, .3, 0, 0], [15, 215, 2.8, .16, 0], [110, 170, -1.6, 0, 8], [62, 190, 1.9, 0, 0], [248, 120, .6, .2, 12]];
-      var scatter = ring.map(function (r) { var a = r[0] * Math.PI / 180; return [mid[0] + r[1] * 1.25 * Math.cos(a), mid[2] + r[1] * .75 * Math.sin(a), r[2], r[3], r[4]]; });
-      var NF = scatter.length;
-      function cabinetBox(alpha) {
-        poly([cab(-CW, 0, 0), cab(CW, 0, 0), cab(CW, CH, 0), cab(-CW, CH, 0)], paper, alpha, 3);
-        poly([cab(-CW, 0, -CD), cab(CW, 0, -CD), cab(CW, CH, -CD), cab(-CW, CH, -CD)], paper, alpha * .45, 2);
-        [[-CW, 0], [CW, 0], [CW, CH], [-CW, CH]].forEach(function (c) { line(cab(c[0], c[1], 0), cab(c[0], c[1], -CD), paper, alpha * .45, 2); }); }
-      function drawerFace(y0, y1, v, alpha) { poly([cab(-CW + 4, y0, v), cab(CW - 4, y0, v), cab(CW - 4, y1, v), cab(-CW + 4, y1, v)], paper, alpha, 3);
-        line(cab(-14, (y0 + y1) / 2, v), cab(14, (y0 + y1) / 2, v), blue, alpha, 4); }
-      function drawerBody(v, alpha) { // the open drawer: rails from the cabinet front out to the drawer front, a hanging rail down the middle
-        if (v < 1) return; var y0 = CH - DH + 4;
-        line(cab(-CW + 4, y0, v), cab(-CW + 4, y0, 0), paper, alpha * .8, 2); line(cab(CW - 4, y0, v), cab(CW - 4, y0, 0), paper, alpha * .8, 2);
-        line(cab(-CW + 4, CH - 4, v), cab(-CW + 4, CH - 4, 0), paper, alpha * .35, 2); line(cab(CW - 4, CH - 4, v), cab(CW - 4, CH - 4, 0), paper, alpha * .35, 2);
-        line(cab(0, CH - 6, v - 6), cab(0, CH - 6, 0), blue, alpha * .6, 2); }
-      function floor(alpha) {
-        for (var i = -6; i <= 6; i++) line([i * 60, 0, -70], [i * 60, 0, 400], paper, alpha * .3, 1.5);
-        for (var j = 0; j <= 8; j++) line([-360, 0, -70 + j * 60], [360, 0, -70 + j * 60], paper, alpha * .3, 1.5); }
-
-      // Doxie, the Smart Docs Ai visual agent (a Mee agent, like Albert and the Noodle Chef), comes from Jarvis: Jarvis Mee Agents is the
-      // control copy, published here as mee/doxie.js (window.MeeDoxie; see mee/SOURCE.json). Change her in Jarvis, never in this site.
-      var Doxie = window.MeeDoxie; // undefined if mee/doxie.js did not load: the scene still plays, without her
-      function sk(col, a, w) { ctx.strokeStyle = rgba(col, a); ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); }
-      function fl(col, a) { ctx.fillStyle = rgba(col, a); ctx.fill(); }
-
-      // Timeline (s): opens drawn, close in · camera pulls back .7–1.8 · drawer out 1–2 · folders fly 2–4.9 · drawer shuts 5–6 · server and push-in 6.2–7.8 · Doxie 8.1 on · loop at 22.
-      // Pace: the story (folders to server) plays at SPEED x; from Doxie's entrance on, time runs at normal speed so her wave and blink stay natural.
-      var SPEED = 2, ENTER = 8.1, REAL = 12.5, LAND = 2, FX = 400, FY = 432;
-      function sceneT(r) { return r < ENTER / SPEED ? r * SPEED : ENTER + (r - ENTER / SPEED); }
-      var CYCLE = sceneT(REAL);
-      function draw(t, firstRun) {
-        ctx.clearRect(0, 0, W, H);
-        ctx.globalAlpha = Math.min(firstRun ? 1 : ease(0, .4, t), 1 - ease(CYCLE - .6, .6, t));
-        var morph = ease(6.2, 1.6, t), pull = ease(.7, 1.1, t); // opens close on the mess, pulls back as the drawer comes out, pushes in on the server
-        var cc = P(cab(0, CH * .5, -CD / 2)), z = lerp(lerp(1.3, 1, pull), 1.6, morph), tx = lerp(lerp(300, cc.x, pull), 215, morph), ty = lerp(lerp(330, cc.y, pull), 285, morph), ox = tx - z * cc.x, oy = ty - z * cc.y;
-        function S(p) { var q = P(p); return { x: ox + z * q.x, y: oy + z * q.y }; } // a scene point on screen, after the push-in
-        ctx.save(); ctx.translate(ox, oy); ctx.scale(z, z);
-        floor(1 - .7 * morph); cabinetBox(1);
-        var open = ease(1, 1, t) - ease(5, 1, t), v = LONG * open; // how far the top drawer is out
-        if (morph < 1) { var a0 = 1 - morph; drawerFace(CH - DH + 4, CH - 4, v, a0); drawerBody(v, a0); drawerFace(4, DH - 4, 0, a0); drawerFace(DH + 4, 2 * DH - 4, 0, a0); }
-        for (var i = 0; i < NF; i++) { var sc = scatter[i];
-          var fly = ease(LAND + i * .22, .9, t), slotV = v - 22 - i * 26, slot = cab(0, 0, slotV); // lands standing up, front to back, one slot each
-          var tr = { x: lerp(sc[0], slot[0], fly), z: lerp(sc[1], slot[2], fly), yaw: lerp(sc[2], STAND_YAW, fly), pitch: lerp(sc[3], -Math.PI / 2, fly), y: lerp(sc[4], CH - DH + FD, fly) + Math.sin(Math.PI * fly) * 170 };
-          var alpha = 1; if (fly >= 1 && slotV < 12) alpha = Math.max(0, (slotV + 18) / 30); // slides out of sight as the drawer shuts
-          if (morph > 0) alpha = Math.min(alpha, 1 - morph); if (alpha <= 0) continue;
-          poly(folderPts(tr), manila, alpha, 3);
-          if (fly <= 0) { var sh = folderPts({ x: tr.x + 6, z: tr.z + 10, yaw: tr.yaw, pitch: tr.pitch, y: tr.y + 2 }); line(sh[4], sh[5], paper, .45, 2); line(sh[5], sh[6], paper, .45, 2); } // a loose sheet sticking out
-        }
-        if (morph > 0) { // the front becomes six rack units with lights; the Ai core pulses; signal arcs rise from the top
-          for (var u = 0; u < 6; u++) { var yy = lerp([4, 46, 54, 96, 104, 146][u], 6 + u * 23.5, morph);
-            line(cab(-CW + 4, yy, 0), cab(CW - 4, yy, 0), paper, morph * (u % 2 ? .9 : .5), u % 2 ? 2.5 : 1.5);
-            var on = Math.sin(t * 3.1 + u * 1.7) > .2 ? 1 : .25; dot(cab(CW - 12, yy + 11, 1), u % 3 ? green : blue, morph * on, 3.2); }
-          var c = P(cab(-8, CH * .5, 1)), pr = ((t - 6.2) % 2.4) / 2.4;
-          ctx.beginPath(); ctx.arc(c.x, c.y, 13, 0, 6.283); ctx.strokeStyle = rgba(green, morph); ctx.lineWidth = 3; ctx.stroke();
-          ctx.beginPath(); ctx.arc(c.x, c.y, 3.5, 0, 6.283); ctx.fillStyle = rgba(green, morph); ctx.fill();
-          if (morph >= 1) { ctx.beginPath(); ctx.arc(c.x, c.y, 13 + 24 * pr, 0, 6.283); ctx.strokeStyle = rgba(green, .6 * (1 - pr)); ctx.lineWidth = 2; ctx.stroke(); }
-          var top = P(cab(0, CH + 14, -CD / 2));
-          for (var k = 0; k < 3; k++) { var ra = Math.max(0, Math.min(1, morph * 3 - k)); if (ra <= 0) break;
-            ctx.beginPath(); ctx.arc(top.x, top.y, 12 + k * 11, Math.PI * 1.2, Math.PI * 1.8); ctx.strokeStyle = rgba(green, ra * (.9 - k * .25)); ctx.lineWidth = 2.5; ctx.stroke(); }
-        }
-        ctx.restore();
-        // Doxie pops out beside the server; a dashed data line runs from the server to her antenna, with packets travelling along it.
-        var pop = back(8.1, .55, t); if (pop > 0) { var ft = t - 8.1, fa = Math.min(1, ease(8.1, .25, t)), bob = Math.sin(ft * 2.2) * 3;
-          var from = S(cab(CW, CH - 10, 0)), to = { x: FX + 9 * .95, y: FY + bob - 198 * .95 }, link = ease(8.5, .6, t);
-          if (link > 0) { var lx = lerp(from.x, to.x, link), ly = lerp(from.y, to.y, link), mx = (from.x + lx) / 2, my = Math.min(from.y, ly) - 40;
-            ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.quadraticCurveTo(mx, my, lx, ly); ctx.setLineDash([5, 7]); ctx.lineDashOffset = -t * 30; sk(green, fa * .7, 2); ctx.setLineDash([]);
-            if (link >= 1) for (var n = 0; n < 2; n++) { var f = ((t * .7 + n * .5) % 1), bx = (1 - f) * (1 - f) * from.x + 2 * (1 - f) * f * mx + f * f * lx, by = (1 - f) * (1 - f) * from.y + 2 * (1 - f) * f * my + f * f * ly;
-              ctx.beginPath(); ctx.arc(bx, by, 3, 0, 6.283); fl(n ? blue : green, fa); } }
-          ctx.save(); ctx.translate(FX, FY + bob); ctx.scale(.95 * pop, .95 * pop); if (Doxie) Doxie.draw(ctx, ft, fa, {}); ctx.restore(); }
-        ctx.globalAlpha = 1;
-      }
-      // Meet Doxie: a portrait on the About page, drawn with the same function on its own small canvas. Waves, thinks, answers, loops every 7 s.
-      var pv = document.getElementById('doxie-portrait'), pctx = pv && pv.getContext ? pv.getContext('2d') : null;
-      function portrait(t) { if (!pctx || !Doxie) return; var keep = ctx; ctx = pctx; ctx.clearRect(0, 0, 360, 360);
-        ctx.save(); ctx.translate(152, 318 + Math.sin(t * 2.2) * 3); Doxie.draw(ctx, t, 1, { out: 6.4 }); ctx.restore(); ctx = keep; }
-      if (reduce) { draw(12.5, true); portrait(3); return; }
-      // Pause control (WCAG 2.2.2): stops both animations; play resumes where they stopped.
-      var start = null, first = true, paused = false, el = 0, resume = 0, pbtn = document.getElementById('anim-toggle');
-      function frame(now) { if (document.hidden || paused) { start = null; return; } if (start === null) start = now - resume * 1000;
-        el = (now - start) / 1000; if (el >= REAL) first = false; draw(sceneT(el % REAL), first); portrait(el % 7); requestAnimationFrame(frame); }
-      requestAnimationFrame(frame);
-      if (pbtn) { pbtn.hidden = false; pbtn.addEventListener('click', function () { paused = !paused;
-        pbtn.setAttribute('aria-pressed', paused ? 'true' : 'false'); pbtn.textContent = paused ? 'Play animation' : 'Pause animation';
-        if (paused) resume = el; else requestAnimationFrame(frame); }); }
-      document.addEventListener('visibilitychange', function () { if (!document.hidden && !paused) { start = null; resume = 0; first = true; requestAnimationFrame(frame); } });
-    })();
-
-  })();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
