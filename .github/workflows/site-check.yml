@@ -1,0 +1,21 @@
+name: Site check
+
+# Guardrails for the page: claims, "LLC" before filing, owned mail domains, no third-party requests, CSP-safe markup,
+# in-page links and local files. See .github/site_check.py.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 .github/site_check.py
